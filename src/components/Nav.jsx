@@ -25,6 +25,7 @@ const NAV_ITEMS = [
     ],
   },
   { label: "Impact", to: "/impact" },
+  { label: "Collective", to: "/collective" },
   { label: "Brainstorm", to: "/brainstorm" },
 ];
 
