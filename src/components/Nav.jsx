@@ -25,7 +25,13 @@ const NAV_ITEMS = [
     ],
   },
   { label: "Impact", to: "/impact" },
-  { label: "Collective", to: "/collective" },
+  {
+    label: "Books",
+    dropdown: [
+      { label: "The Collective", to: "/collective" },
+      { label: "Understanding Autoimmunity", to: "/understanding-autoimmunity" },
+    ],
+  },
   { label: "Brainstorm", to: "/brainstorm" },
 ];
 
