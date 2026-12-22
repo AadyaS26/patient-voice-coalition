@@ -16,6 +16,7 @@ const NAVY = "#1B2A4A", CREAM = "#FAF8F3", MUTED = "#6b6b6b", LINE = "#e6e0d2";
 const SERIF = "'Fraunces', Georgia, serif", SANS = "'Inter', -apple-system, sans-serif";
 
 const PDF_URL = "/collective/AutoimmuneVoices_Collective.pdf";
+const AMAZON_URL = "https://www.amazon.com/dp/B0HX3K6DCF";
 const PRINTED_COPIES = 0;
 
 function useBooksDistributed() {
@@ -66,7 +67,8 @@ export default function Collective() {
           <a href={PDF_URL} target="_blank" rel="noreferrer" style={{ display: "inline-block", background: NAVY, color: "#fff", textDecoration: "none", fontFamily: SANS, fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 8 }}>Open the book</a>
         </div>
 
-        <p style={{ fontFamily: SANS, fontSize: 14, margin: "14px 0 0" }}>
+        <p style={{ fontFamily: SANS, fontSize: 14, margin: "14px 0 0", display: "flex", gap: 20, flexWrap: "wrap" }}>
+          <a href={AMAZON_URL} target="_blank" rel="noreferrer" style={{ color: NAVY, fontWeight: 600 }}>Buy on Amazon</a>
           <a href={PDF_URL} download="AutoimmuneVoices_Collective.pdf" style={{ color: NAVY, fontWeight: 600 }}>Download PDF</a>
         </p>
       </main>
