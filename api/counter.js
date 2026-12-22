@@ -16,7 +16,7 @@ const redis = new Redis({
 
 // Only these two keys are allowed — keeps this from becoming an endpoint
 // that lets anyone write arbitrary values to arbitrary keys.
-const ALLOWED_KEYS = ["people-impacted", "letters-sent", "bills-explained", "advocates-trained", "pcw-visits", "collective-books"];
+const ALLOWED_KEYS = ["people-impacted", "letters-sent", "bills-explained", "advocates-trained", "pcw-visits", "collective-books", "understanding-books", "understanding-books-2"];
 
 // ---------------------------------------------------------------------------
 // Patients Can't Wait numbers live in this same file (as /api/counter?pcw=1)
@@ -143,8 +143,8 @@ export default async function handler(req, res) {
 
   try {
     if (action === "increment") {
-      // Books-distributed counter: don't count crawlers or link-preview bots.
-      if (key === "collective-books" && /bot|crawl|spider|preview|slurp|facebookexternalhit|headless/i.test(req.headers["user-agent"] || "")) {
+      // Books-distributed counters: don't count crawlers or link-preview bots.
+      if ((key === "collective-books" || key.startsWith("understanding-books")) && /bot|crawl|spider|preview|slurp|facebookexternalhit|headless/i.test(req.headers["user-agent"] || "")) {
         return res.status(200).json({ key, value: Number((await redis.get(key)) || 0), skipped: true });
       }
       const value = await redis.incr(key);
