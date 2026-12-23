@@ -24,6 +24,7 @@ const PRINTED_COPIES = 0;
 const VOLUMES = [
   { n: 1, title: "Your Immune System, Explained", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol1.pdf", file: "Understanding_Autoimmunity_Vol1.pdf", amazon: "" },
   { n: 2, title: "Understanding Autoimmune Diseases", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol2.pdf", file: "Understanding_Autoimmunity_Vol2.pdf", amazon: "" },
+  { n: 3, title: "Understanding Type 1 Diabetes", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol3.pdf", file: "Understanding_Autoimmunity_Vol3.pdf", amazon: "" },
 ];
 
 function BooksCount() {
