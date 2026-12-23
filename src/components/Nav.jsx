@@ -32,6 +32,7 @@ const NAV_ITEMS = [
       { label: "Understanding Autoimmunity", to: "/understanding-autoimmunity" },
     ],
   },
+  { label: "Podcast", to: "/podcast" },
   { label: "Brainstorm", to: "/brainstorm" },
 ];
 
