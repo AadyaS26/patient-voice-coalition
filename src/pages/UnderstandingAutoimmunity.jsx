@@ -25,6 +25,8 @@ const VOLUMES = [
   { n: 1, title: "Your Immune System, Explained", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol1.pdf", file: "Understanding_Autoimmunity_Vol1.pdf", amazon: "" },
   { n: 2, title: "Understanding Autoimmune Diseases", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol2.pdf", file: "Understanding_Autoimmunity_Vol2.pdf", amazon: "" },
   { n: 3, title: "Understanding Type 1 Diabetes", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol3.pdf", file: "Understanding_Autoimmunity_Vol3.pdf", amazon: "" },
+  { n: 0, title: "Celiac Disease 101", pdf: "/understanding-autoimmunity/Celiac_Disease_101.pdf", file: "Celiac_Disease_101.pdf", amazon: "" },
+  { n: 4, title: "Understanding Lupus", pdf: "/understanding-autoimmunity/Understanding_Autoimmunity_Vol4.pdf", file: "Understanding_Autoimmunity_Vol4.pdf", amazon: "" },
 ];
 
 function BooksCount() {
@@ -73,10 +75,10 @@ export default function UnderstandingAutoimmunity() {
 
         {VOLUMES.map((v, i) => (
           <section key={v.n} style={{ marginTop: i === 0 ? 0 : 64 }}>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 26, color: NAVY, margin: "0 0 16px" }}>Volume {v.n}: {v.title}</h2>
+            <h2 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 26, color: NAVY, margin: "0 0 16px" }}>{v.n ? `Volume ${v.n}: ` : ""}{v.title}</h2>
 
             <div className="col-frame" style={{ border: `1px solid ${LINE}`, background: "#fff" }}>
-              <iframe title={`Understanding Autoimmunity, Volume ${v.n} (PDF)`} src={`${v.pdf}#view=FitH`} loading="lazy" style={{ display: "block", width: "100%", height: "min(88vh, 900px)", border: 0 }} />
+              <iframe title={`${v.title} (PDF)`} src={`${v.pdf}#view=FitH`} loading="lazy" style={{ display: "block", width: "100%", height: "min(88vh, 900px)", border: 0 }} />
             </div>
             <div className="col-mobile" style={{ display: "none" }}>
               <a href={v.pdf} target="_blank" rel="noreferrer" style={{ display: "inline-block", background: NAVY, color: "#fff", textDecoration: "none", fontFamily: SANS, fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 8 }}>Open the book</a>
