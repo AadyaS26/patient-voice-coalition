@@ -16,6 +16,7 @@ import AdvocacyTraining from "./pages/AdvocacyTraining.jsx";
 import AdvocacyTrainingDetail from "./pages/AdvocacyTrainingDetail.jsx";
 import Collective from "./pages/Collective.jsx";
 import UnderstandingAutoimmunity from "./pages/UnderstandingAutoimmunity.jsx";
+import Podcast from "./pages/Podcast.jsx";
 import PatientsCantWait from "./pages/PatientsCantWait.jsx";
 import CarePackage from "./pages/CarePackage.jsx";
 import ChatWidget from "./components/ChatWidget.jsx";
@@ -67,6 +68,7 @@ export default function App() {
         {/* Patients Can't Wait: Global Patient Action Week (Dec 11–20). In the Events dropdown. */}
         <Route path="/collective" element={<Collective />} />
         <Route path="/understanding-autoimmunity" element={<UnderstandingAutoimmunity />} />
+        <Route path="/podcast" element={<Podcast />} />
         <Route path="/patients-cant-wait" element={<PatientsCantWait />} />
         <Route path="/patients-cant-wait/care-package" element={<CarePackage />} />
       </Routes>
