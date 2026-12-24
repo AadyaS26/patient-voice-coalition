@@ -5,7 +5,7 @@
 //
 // Counter: one shared Redis number (key "understanding-books") served by the
 // existing /api/counter endpoint (the Vercel Hobby plan allows at most 12 files
-// in /api). Opening the page adds one, once per browser session; crawlers are
+// in /api). Opening this page (or The Collective) adds one to both book counters, once per browser session; crawlers are
 // ignored server-side. To add printed copies you've handed out, change PRINTED_COPIES.
 //
 // To add a volume: put its PDF in public/understanding-autoimmunity/ and add a
@@ -13,6 +13,7 @@
 
 import React, { useEffect, useState } from "react";
 import Nav from "../components/Nav";
+import { countBookVisit } from "../lib/bookVisit";
 
 const FONT_IMPORT = `@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');`;
 const NAVY = "#1B2A4A", CREAM = "#FAF8F3", MUTED = "#6b6b6b", LINE = "#e6e0d2";
@@ -32,17 +33,7 @@ const VOLUMES = [
 function BooksCount() {
   const [online, setOnline] = useState(null);
   useEffect(() => {
-    const sessionKey = "counted-" + COUNTER_KEY;
-    let counted = false;
-    try { counted = sessionStorage.getItem(sessionKey) === "1"; } catch {}
-    const url = `/api/counter?key=${COUNTER_KEY}` + (counted ? "" : "&action=increment");
-    fetch(url, { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => {
-        if (typeof d.value === "number") setOnline(d.value);
-        try { sessionStorage.setItem(sessionKey, "1"); } catch {}
-      })
-      .catch(() => {});
+    countBookVisit().then((v) => typeof v[COUNTER_KEY] === "number" && setOnline(v[COUNTER_KEY]));
     const poll = setInterval(() => {
       fetch(`/api/counter?key=${COUNTER_KEY}`, { cache: "no-store" })
         .then((r) => r.json())
