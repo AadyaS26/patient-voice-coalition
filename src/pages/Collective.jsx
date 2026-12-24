@@ -10,6 +10,7 @@
 
 import React, { useEffect, useState } from "react";
 import Nav from "../components/Nav";
+import { countBookVisit } from "../lib/bookVisit";
 
 const FONT_IMPORT = `@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');`;
 const NAVY = "#1B2A4A", CREAM = "#FAF8F3", MUTED = "#6b6b6b", LINE = "#e6e0d2";
@@ -22,16 +23,7 @@ const PRINTED_COPIES = 0;
 function useBooksDistributed() {
   const [online, setOnline] = useState(null);
   useEffect(() => {
-    let counted = false;
-    try { counted = sessionStorage.getItem("collective-counted") === "1"; } catch {}
-    const url = "/api/counter?key=collective-books" + (counted ? "" : "&action=increment");
-    fetch(url, { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => {
-        if (typeof d.value === "number") setOnline(d.value);
-        try { sessionStorage.setItem("collective-counted", "1"); } catch {}
-      })
-      .catch(() => {});
+    countBookVisit().then((v) => typeof v["collective-books"] === "number" && setOnline(v["collective-books"]));
     const poll = setInterval(() => {
       fetch("/api/counter?key=collective-books", { cache: "no-store" })
         .then((r) => r.json())
