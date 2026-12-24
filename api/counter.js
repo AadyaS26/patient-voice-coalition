@@ -130,12 +130,48 @@ async function pcwHandler(req, res) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Podcast total views (as /api/counter?yt=ID1,ID2,...). Adds up the public view
+// counts of the YouTube videos using the free YouTube Data API. Needs one
+// environment variable in Vercel: YOUTUBE_API_KEY. The answer is cached in
+// Redis for 10 minutes so the API quota is never an issue.
+// ---------------------------------------------------------------------------
+async function youtubeViews(req, res) {
+  const ids = String(req.query.yt).split(",").map((x) => x.trim()).filter((x) => /^[\w-]{11}$/.test(x)).slice(0, 25);
+  if (!ids.length) return res.status(400).json({ error: "No valid video ids" });
+  const apiKey = process.env.YOUTUBE_API_KEY;
+  if (!apiKey) return res.status(200).json({ total: null, error: "YOUTUBE_API_KEY not set" });
+  const cacheKey = "yt-views:" + ids.slice().sort().join(",");
+  try {
+    const cached = await redis.get(cacheKey);
+    if (cached && typeof cached === "object" && typeof cached.total === "number") return res.status(200).json(cached);
+  } catch {}
+  try {
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${ids.join(",")}&key=${apiKey}`);
+    const j = await r.json();
+    if (!r.ok || !Array.isArray(j.items)) return res.status(200).json({ total: null, error: "YouTube API error" });
+    const videos = {};
+    let total = 0;
+    for (const it of j.items) {
+      const v = Number(it.statistics && it.statistics.viewCount) || 0;
+      videos[it.id] = v;
+      total += v;
+    }
+    const out = { total, videos };
+    try { await redis.set(cacheKey, out, { ex: 600 }); } catch {}
+    return res.status(200).json(out);
+  } catch (err) {
+    return res.status(200).json({ total: null, error: "YouTube fetch failed" });
+  }
+}
+
 export default async function handler(req, res) {
   const { key, action } = req.query;
 
   res.setHeader("Cache-Control", "no-store, max-age=0");
 
   if (req.query.pcw) return pcwHandler(req, res);
+  if (req.query.yt) return youtubeViews(req, res);
 
   if (!key || !ALLOWED_KEYS.includes(key)) {
     return res.status(400).json({ error: "Missing or unknown key" });
