@@ -4,26 +4,49 @@
 // To rename an episode, change its `title`. To add one, copy a line and
 // use the part of the YouTube link after "v=" as `id` (start = seconds, optional).
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Nav from "../components/Nav";
 
 const FONT_IMPORT = `@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');`;
-const NAVY = "#1B2A4A", CREAM = "#FAF8F3", LINE = "#e6e0d2";
+const NAVY = "#1B2A4A", CREAM = "#FAF8F3", MUTED = "#6b6b6b", LINE = "#e6e0d2";
 const SERIF = "'Fraunces', Georgia, serif", SANS = "'Inter', -apple-system, sans-serif";
 
 const EPISODES = [
   { title: "Episode 1", id: "PQwHTHQlD_E", start: 158 },
   { title: "Episode 2", id: "XCmpv1u_kAs" },
   { title: "Episode 3", id: "gXTEB4ntz98" },
+  { title: "Episode 4", id: "cZVMUHB68_Q" },
+  { title: "Episode 5", id: "M_4WtHY_8d8" },
 ];
 
+function useTotalViews() {
+  const [total, setTotal] = useState(undefined); // undefined = loading, null = unavailable
+  useEffect(() => {
+    const ids = EPISODES.map((e) => e.id).join(",");
+    fetch(`/api/counter?yt=${ids}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setTotal(typeof d.total === "number" ? d.total : null))
+      .catch(() => setTotal(null));
+  }, []);
+  return total;
+}
+
 export default function Podcast() {
+  const views = useTotalViews();
   return (
     <div style={{ background: CREAM, minHeight: "100vh" }}>
       <style>{FONT_IMPORT}</style>
       <Nav />
       <main style={{ maxWidth: 960, margin: "0 auto", padding: "48px 24px 80px" }}>
-        <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 38, color: NAVY, margin: "0 0 28px" }}>Podcast</h1>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 28 }}>
+          <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 38, color: NAVY, margin: 0 }}>Podcast</h1>
+          {views !== null && (
+            <div aria-live="polite" style={{ textAlign: "right" }}>
+              <div style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 500, color: NAVY, lineHeight: 1 }}>{views === undefined ? "—" : views.toLocaleString()}</div>
+              <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase", color: MUTED, marginTop: 4 }}>Total views</div>
+            </div>
+          )}
+        </div>
 
         {EPISODES.map((e, i) => (
           <section key={e.id} style={{ marginTop: i === 0 ? 0 : 48 }}>
