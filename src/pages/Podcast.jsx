@@ -19,14 +19,21 @@ const EPISODES = [
   { title: "Episode 5", id: "M_4WtHY_8d8" },
 ];
 
+// Total views = YouTube views of every episode + visits to this page on our own
+// site (every visit counts, repeat visits too; crawlers are ignored by the server).
 function useTotalViews() {
   const [total, setTotal] = useState(undefined); // undefined = loading, null = unavailable
   useEffect(() => {
     const ids = EPISODES.map((e) => e.id).join(",");
-    fetch(`/api/counter?yt=${ids}`, { cache: "no-store" })
+    const site = fetch("/api/counter?key=podcast-visits&action=increment", { cache: "no-store" })
       .then((r) => r.json())
-      .then((d) => setTotal(typeof d.total === "number" ? d.total : null))
-      .catch(() => setTotal(null));
+      .then((d) => (typeof d.value === "number" ? d.value : null))
+      .catch(() => null);
+    const yt = fetch(`/api/counter?yt=${ids}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => (typeof d.total === "number" ? d.total : null))
+      .catch(() => null);
+    Promise.all([site, yt]).then(([s, y]) => setTotal(s == null && y == null ? null : (s || 0) + (y || 0)));
   }, []);
   return total;
 }
