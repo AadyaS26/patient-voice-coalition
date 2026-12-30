@@ -34,9 +34,14 @@ const CHAPTERS = [
     bio: "Hi, my name is Veronika, I am from a little country in Central Europe named Czech Republic, or Czechia. I decided to join because I like helping people, so why not try it! My city is Prague, but since we are a small country, I'll be representing Czechia as a whole.",
   },
   {
-    first: "Aadya", lastInitial: "S", city: "Sammamish", region: "Washington", country: "US",
+    first: "Aadya", lastInitial: "S", city: "Issaquah", region: "Washington", country: "US",
     photo: null, handle: null, role: "founder",
     bio: "I founded AutoimmuneVoices after seeing how difficult it can be for people with autoimmune and chronic conditions to understand the policies that affect them. I wanted to create a space that makes advocacy easier and gives people a way to use their voices, connect with others, and create change in their own communities.",
+  },
+  {
+    first: "Sperry", lastInitial: "S", city: "Sammamish", region: "Washington", country: "US",
+    photo: "/chapter-photos/sperry.jpg", handle: null,
+    bio: "I'm Sperry, a 13-year-old advocate who has been living with celiac disease for the past 4 years. I'm passionate about raising awareness of celiac disease, helping peers navigate a gluten-free lifestyle, and making sure no one feels alone on their autoimmune journey.",
   },
   {
     first: "Desiree", lastInitial: "B", city: "Wilmington", region: "North Carolina", country: "US",
@@ -237,7 +242,11 @@ const CHAPTERS = [
     photo: "/chapter-photos/sarahh.jpg", handle: "@thattrifectalife",
     bio: "Hi, I'm Sarah! Based in the Boise area, I live with what I call my \"autoimmune trifecta\" — Hashimoto's (diagnosed in 2012), celiac disease (2020), and Type 1 diabetes (2025). As a mom of three, staying healthy and proactive is deeply personal to me. Having lost both of my parents before I turned 30, prioritizing my well-being is everything so I can be here, thriving, for my kids for as long as possible. Managing life with one autoimmune condition is challenging enough, but navigating three distinct diagnoses has taught me the vital importance of community, self-advocacy, and proper support. I am honored to serve as a Chapter Lead to offer connection, encouragement, and practical guidance to our local members so that no one in our community has to face this journey alone.",
   },
-  { first: "Emmanuel", lastInitial: "Y", city: "Mamaroneck", region: "New York", country: "US", photo: null, handle: "@mkimmune", bio: null },
+  {
+    first: "Emmanuel", lastInitial: "Y", city: "Mamaroneck", region: "New York", country: "US",
+    photo: "/chapter-photos/emmanuel.jpg", handle: "@mkimmune",
+    bio: "Emmanuel J. Yepez is a dedicated student-athlete at Mamaroneck High School (Class of 2028) who excels both academically and competitively in swimming, maintaining a 3.85 GPA while pursuing rigorous coursework, including AP Physics, AP U.S. History, AP English Language, and Honors-level mathematics and Spanish. A varsity swimmer since age 12, Emmanuel competes at the NYPHSAA Section 1 championship level and has trained with elite clubs including Westchester Aquatic Club and the Palo Alto Swimming Team. Known for his discipline, resilience, and competitive drive, he has achieved top performances in the butterfly and freestyle events while contributing to championship relay teams, qualifying twice for New York State competition, and returning for Finals in his fly event. Beyond athletics, Emmanuel is an emerging leader and aspiring biomedical researcher. He founded the Mamaroneck Autoimmune club to promote awareness, advocacy, and education surrounding autoimmune diseases and scientific research. His academic interests have been further developed through selective summer programs at Stanford University and Columbia University, where he studied biotechnology, physiology, and bioethics.",
+  },
   { first: "Olivia", lastInitial: "A", city: "Grayslake", region: "Illinois", country: "US", photo: null, handle: "@chronicallystrong_gl", bio: null },
   { first: "Alexandria", lastInitial: "A", city: "Grayslake", region: "Illinois", country: "US", photo: null, handle: "@chronicallystrong_gl", bio: null },
   { first: "Paige", lastInitial: "G", city: "Grayslake", region: "Illinois", country: "US", photo: null, handle: "@chronicallystrong_gl", bio: null },
@@ -300,7 +309,7 @@ export function ChapterDirectory() {
     <section className="chapter-directory" id="chapter-directory">
       <div className="chapter-directory-head">
         <span className="chapter-eyebrow">Already registered</span>
-        <h2>{CHAPTERS.length} chapters, 534 members, and counting</h2>
+        <h2>{CHAPTERS.length} chapters, 540 members, and counting</h2>
         <p>
           See who's already building a chapter near you — or reach out if you'd rather join one than
           start your own.
